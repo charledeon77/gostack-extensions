@@ -683,9 +683,16 @@ func (m *mockSQLAdapter) Exec(sql string, args ...any) error {
 	_, err := m.db.Exec(sql, args...)
 	return err
 }
+func (m *mockSQLAdapter) ExecContext(ctx context.Context, sql string, args ...any) error {
+	_, err := m.db.ExecContext(ctx, sql, args...)
+	return err
+}
 func (m *mockSQLAdapter) Query(query string, args ...any) (any, error) {
 	// Execute zero-row query returning real *sql.Rows with matching column schema (id, content, distance)
 	return m.db.Query("SELECT id, content, 0.0 AS distance FROM knowledge_base WHERE 1=0")
+}
+func (m *mockSQLAdapter) QueryContext(ctx context.Context, query string, args ...any) (any, error) {
+	return m.db.QueryContext(ctx, "SELECT id, content, 0.0 AS distance FROM knowledge_base WHERE 1=0")
 }
 
 // 20. Live Database returning Zero Rows to PgVectorStore.Search (Cursor handling)

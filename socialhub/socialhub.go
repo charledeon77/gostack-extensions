@@ -21,6 +21,11 @@ enterprise providers at runtime while ensuring thread-safety.
 */
 package socialhub
 
+import (
+	"fmt"
+	"sync"
+)
+
 // Hub manages OAuth2 provider registrations.
 type Hub struct {
 	providers map[string]Provider
