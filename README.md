@@ -28,11 +28,15 @@ In modern web frameworks like **Laravel (Packages)**, **Django (Apps)**, and **N
 
 | Extension | Path | Purpose | Latest Version |
 | :--- | :--- | :--- | :--- |
-| **MFA / 2FA** | `/mfa` | Time-based One-Time Passwords (TOTP) QR code generation & verification. | `mfa/v1.0.0` |
-| **RBAC** | `/rbac` | Database-backed Roles & Permissions table structure, route guards, and NoSQL/Cassandra resolvers. | `rbac/v1.0.1` |
-| **JWT Auth** | `/jwt` | Stateless JWT token validation, bearer token extraction, and route guard middleware. | `jwt/v1.0.0` |
-| **AI Toolkit** | `/ai` | PostgreSQL vector embeddings (pgvector), PromptTemplate composition, and Model Context Protocol (MCP) server. | `ai/v1.0.0` |
-| **AI MongoDB** | `/ai-mongo` | MongoDB Atlas Vector Search adapter implementing the `ai.VectorStore` contract. | `ai-mongo/v1.0.0` |
+| **MFA / 2FA** | `/mfa` | Time-based One-Time Passwords (TOTP) QR code generation, `Verify`, & `VerifyWithSkew`. | `mfa/v1.0.2` |
+| **RBAC** | `/rbac` | Database-backed Roles & Permissions table structure, route guards, and NoSQL/Cassandra resolvers. | `rbac/v1.0.3` |
+| **JWT Auth** | `/jwt` | Stateless JWT token validation, bearer token extraction, and `contract.Guard` (`UserErr`) middleware. | `jwt/v1.0.2` |
+| **AI Toolkit** | `/ai` | PostgreSQL vector embeddings (pgvector), PromptTemplate composition, and Model Context Protocol (MCP) server. | `ai/v1.0.2` |
+| **AI MongoDB** | `/ai-mongo` | MongoDB Atlas Vector Search adapter implementing the `ai.VectorStore` contract. | `ai-mongo/v1.0.1` |
+| **MongoDB** | `/mongodb` | First-party MongoDB document driver integration. | `mongodb/v1.0.0` |
+| **Neo4j** | `/neo4j` | First-party Neo4j graph database driver integration. | `neo4j/v1.0.0` |
+| **Cassandra** | `/cassandra` | First-party Apache Cassandra wide-column driver integration. | `cassandra/v1.0.0` |
+| **SocialHub** | `/socialhub` | Unified OAuth2 social authentication driver registry. | `socialhub/v1.0.0` |
 
 ---
 
@@ -43,7 +47,7 @@ The MFA extension provides secure Time-based One-Time Password (TOTP) generation
 
 ### Installation
 ```bash
-go get github.com/charledeon77/gostack-extensions/mfa@mfa/v1.0.0
+go get github.com/charledeon77/gostack-extensions/mfa@v1.0.2
 ```
 
 ### Setup & Usage
@@ -104,7 +108,7 @@ A flexible, high-performance Role-Based Access Control framework. Unlike monolit
 
 ### Installation
 ```bash
-go get github.com/charledeon77/gostack-extensions/rbac@rbac/v1.0.1
+go get github.com/charledeon77/gostack-extensions/rbac@v1.0.3
 ```
 
 ### Features & Setup
@@ -163,7 +167,7 @@ A stateless JSON Web Token (JWT) signature signing, verification, and authentica
 
 ### Installation
 ```bash
-go get github.com/charledeon77/gostack-extensions/jwt@jwt/v1.0.0
+go get github.com/charledeon77/gostack-extensions/jwt@v1.0.2
 ```
 
 ### Configuration (`.env`)
@@ -220,7 +224,7 @@ The AI extension provides the foundational data, retrieval, prompt composition, 
 
 ### Installation
 ```bash
-go get github.com/charledeon77/gostack-extensions/ai@ai/v1.0.0
+go get github.com/charledeon77/gostack-extensions/ai@v1.0.2
 ```
 
 ### Setup & Usage
@@ -242,8 +246,8 @@ The MongoDB Atlas Vector Search adapter implements GoStack's `ai.VectorStore` co
 
 ### Installation
 ```bash
-go get github.com/charledeon77/gostack-extensions/ai@ai/v1.0.0
-go get github.com/charledeon77/gostack-extensions/ai-mongo@ai-mongo/v1.0.0
+go get github.com/charledeon77/gostack-extensions/ai@v1.0.2
+go get github.com/charledeon77/gostack-extensions/ai-mongo@v1.0.1
 ```
 
 ### Setup & Usage
