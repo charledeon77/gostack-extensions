@@ -3,7 +3,7 @@ module github.com/charledeon77/gostack-extensions/ai
 go 1.26.3
 
 require (
-	github.com/charledeon77/gostack-framework v1.0.23
+	github.com/charledeon77/gostack-framework v1.0.28
 	modernc.org/sqlite v1.53.0
 )
 

@@ -204,3 +204,50 @@ func TestJWTMiddleware(t *testing.T) {
 		t.Error("expected context cache to contain the hydrated user")
 	}
 }
+
+func TestJWTGuard_UserErr(t *testing.T) {
+	manager := NewManager("secret-key-for-guard-test", "HS256", 10*time.Minute)
+	provider := &mockUserProvider{
+		users: map[string]*mockUser{
+			"user_1": {id: "user_1", email: "user1@example.com"},
+		},
+	}
+	guard := NewJWTGuard(manager, provider)
+	var _ contract.Guard = guard
+
+	// 1. Missing token -> (nil, false, nil)
+	reqNoToken := httptest.NewRequest("GET", "/profile", nil)
+	if u, ok, err := guard.UserErr(reqNoToken); err != nil || ok || u != nil {
+		t.Fatalf("missing token: got (%v, %v, %v), want (nil, false, nil)", u, ok, err)
+	}
+
+	// 2. Invalid token -> (nil, false, nil)
+	reqBadToken := httptest.NewRequest("GET", "/profile", nil)
+	reqBadToken.Header.Set("Authorization", "Bearer invalid.jwt.token")
+	if u, ok, err := guard.UserErr(reqBadToken); err != nil || ok || u != nil {
+		t.Fatalf("invalid token: got (%v, %v, %v), want (nil, false, nil)", u, ok, err)
+	}
+
+	// 3. Provider operational error -> (nil, false, err)
+	missingUserToken, err := manager.Generate("unknown_user", "member")
+	if err != nil {
+		t.Fatalf("generate token: %v", err)
+	}
+	reqErr := httptest.NewRequest("GET", "/profile", nil)
+	reqErr.Header.Set("Authorization", "Bearer "+missingUserToken)
+	if u, ok, err := guard.UserErr(reqErr); err == nil || ok || u != nil {
+		t.Fatalf("provider error: got (%v, %v, %v), want (nil, false, non-nil err)", u, ok, err)
+	}
+
+	// 4. Valid user -> (user, true, nil)
+	validToken, err := manager.Generate("user_1", "member")
+	if err != nil {
+		t.Fatalf("generate token: %v", err)
+	}
+	reqOK := httptest.NewRequest("GET", "/profile", nil)
+	reqOK.Header.Set("Authorization", "Bearer "+validToken)
+	u, ok, err := guard.UserErr(reqOK)
+	if err != nil || !ok || u == nil || u.GetID() != "user_1" {
+		t.Fatalf("valid user: got (%v, %v, %v), want (user_1, true, nil)", u, ok, err)
+	}
+}

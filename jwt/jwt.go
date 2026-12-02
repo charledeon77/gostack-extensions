@@ -20,6 +20,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -126,6 +127,8 @@ type JWTGuard struct {
 	provider contract.UserProvider
 }
 
+var _ contract.Guard = (*JWTGuard)(nil)
+
 // NewJWTGuard creates a new JWTGuard adapter instance.
 func NewJWTGuard(manager *Manager, provider contract.UserProvider) *JWTGuard {
 	return &JWTGuard{
@@ -142,10 +145,17 @@ func (g *JWTGuard) Check(r *http.Request) bool {
 
 // User extracts the JWT token, verifies it, hydrates the Authenticatable user entity, and caches it.
 func (g *JWTGuard) User(r *http.Request) (contract.Authenticatable, bool) {
+	user, ok, _ := g.UserErr(r)
+	return user, ok
+}
+
+// UserErr extracts and verifies the JWT token, returning operational provider errors explicitly
+// instead of masking outages as unauthenticated requests (contract.Guard C11).
+func (g *JWTGuard) UserErr(r *http.Request) (contract.Authenticatable, bool, error) {
 	// 1. Inspect request context cache first
 	if cacheVal := r.Context().Value(contract.UserContextKey); cacheVal != nil {
 		if cache, ok := cacheVal.(*contract.AuthCache); ok && cache.Loaded {
-			return cache.User, cache.User != nil
+			return cache.User, cache.User != nil, nil
 		}
 	}
 
@@ -160,25 +170,29 @@ func (g *JWTGuard) User(r *http.Request) (contract.Authenticatable, bool) {
 
 	if tokenStr == "" {
 		g.cacheUser(r, nil)
-		return nil, false
+		return nil, false, nil
 	}
 
 	// 3. Verify JWT
 	claims, err := g.manager.Verify(tokenStr)
 	if err != nil {
 		g.cacheUser(r, nil)
-		return nil, false
+		return nil, false, nil
 	}
 
 	// 4. Retrieve user entity from Provider
 	user, err := g.provider.RetrieveByID(claims.UserID)
-	if err != nil || user == nil {
+	if err != nil {
+		log.Printf("[GoStack] jwt: provider.RetrieveByID error: %v", err)
+		return nil, false, fmt.Errorf("jwt: provider error: %w", err)
+	}
+	if user == nil {
 		g.cacheUser(r, nil)
-		return nil, false
+		return nil, false, nil
 	}
 
 	g.cacheUser(r, user)
-	return user, true
+	return user, true, nil
 }
 
 // Login is a stateless no-op for JWTGuard.

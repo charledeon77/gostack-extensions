@@ -3,7 +3,7 @@ module github.com/charledeon77/gostack-extensions/jwt
 go 1.26.3
 
 require (
-	github.com/charledeon77/gostack-framework v1.0.10
+	github.com/charledeon77/gostack-framework v1.0.28
 	github.com/golang-jwt/jwt/v5 v5.2.1
 )
 
