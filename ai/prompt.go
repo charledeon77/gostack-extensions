@@ -13,7 +13,7 @@ import (
 
 // DefaultFuncMap provides zero-dependency helper functions for prompt templates.
 var DefaultFuncMap = template.FuncMap{
-	"trim": strings.TrimSpace,
+	"trim":  strings.TrimSpace,
 	"upper": strings.ToUpper,
 	"lower": strings.ToLower,
 	"truncate": func(length int, s string) string {

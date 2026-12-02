@@ -18,7 +18,7 @@ type mockUser struct {
 	id any
 }
 
-func (u *mockUser) GetID() any         { return u.id }
+func (u *mockUser) GetID() any          { return u.id }
 func (u *mockUser) GetEmail() string    { return "" }
 func (u *mockUser) GetPassword() string { return "" }
 

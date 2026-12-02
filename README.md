@@ -20,6 +20,8 @@ In modern web frameworks like **Laravel (Packages)**, **Django (Apps)**, and **N
 
 **GoStack Extensions** are official, plug-and-play packages that extend the GoStack framework's capabilities. They connect directly with GoStack's IoC container (**Citadel**), allowing developers to add advanced features—like Multi-Factor Authentication (MFA), Role-Based Access Control (RBAC), or Stateless JWT APIs—only when the application lifecycle demands it.
 
+> **Installation Note (Multi-Module Repository):** Each extension is an independent Go module with its own `go.mod`. Always run `go get` against the specific extension path (for example, `go get github.com/charledeon77/gostack-extensions/jwt@v1.0.1`), **never** the repository root (`github.com/charledeon77/gostack-extensions`).
+
 ---
 
 ## 📦 Directory of Official Extensions

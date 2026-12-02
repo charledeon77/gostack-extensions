@@ -28,6 +28,7 @@ import (
 	"bytes"
 	"encoding/base64"
 	"image/png"
+	"time"
 
 	"github.com/charledeon77/gostack-framework/framework/foundation"
 	"github.com/pquerna/otp"
@@ -93,6 +94,21 @@ func (m *Manager) GenerateSecret(accountName string) (*Secret, error) {
 // Verify checks if the given passcode is valid for the secret at the current time.
 func (m *Manager) Verify(passcode, secret string) bool {
 	return totp.Validate(passcode, secret)
+}
+
+// VerifyWithSkew checks if the given passcode is valid for the secret within +/- skew
+// 30-second time steps to tolerate phone/server clock drift.
+func (m *Manager) VerifyWithSkew(passcode, secret string, skew int) bool {
+	if skew < 0 {
+		skew = 0
+	}
+	ok, err := totp.ValidateCustom(passcode, secret, time.Now().UTC(), totp.ValidateOpts{
+		Period:    30,
+		Skew:      uint(skew),
+		Digits:    otp.DigitsSix,
+		Algorithm: otp.AlgorithmSHA1,
+	})
+	return err == nil && ok
 }
 
 // ServiceProvider integrates the MFA system into the GoStack application.

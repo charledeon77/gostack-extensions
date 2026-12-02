@@ -675,10 +675,10 @@ type mockSQLAdapter struct {
 	db *sql.DB
 }
 
-func (m *mockSQLAdapter) Connect() error                     { return nil }
-func (m *mockSQLAdapter) Driver() string                    { return "sqlite" }
-func (m *mockSQLAdapter) Close() error                      { return m.db.Close() }
-func (m *mockSQLAdapter) BeginTx() (contract.Tx, error)     { return nil, nil }
+func (m *mockSQLAdapter) Connect() error                { return nil }
+func (m *mockSQLAdapter) Driver() string                { return "sqlite" }
+func (m *mockSQLAdapter) Close() error                  { return m.db.Close() }
+func (m *mockSQLAdapter) BeginTx() (contract.Tx, error) { return nil, nil }
 func (m *mockSQLAdapter) Exec(sql string, args ...any) error {
 	_, err := m.db.Exec(sql, args...)
 	return err

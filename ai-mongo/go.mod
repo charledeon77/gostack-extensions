@@ -24,5 +24,3 @@ require (
 	golang.org/x/sync v0.21.0 // indirect
 	golang.org/x/text v0.38.0 // indirect
 )
-
-replace github.com/charledeon77/gostack-extensions/ai => ../ai

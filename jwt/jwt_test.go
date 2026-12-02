@@ -18,8 +18,8 @@ type mockUser struct {
 	email string
 }
 
-func (u *mockUser) GetID() any         { return u.id }
-func (u *mockUser) GetEmail() string   { return u.email }
+func (u *mockUser) GetID() any          { return u.id }
+func (u *mockUser) GetEmail() string    { return u.email }
 func (u *mockUser) GetPassword() string { return "" }
 
 type mockUserProvider struct {

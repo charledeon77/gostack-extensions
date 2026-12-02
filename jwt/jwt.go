@@ -7,7 +7,7 @@ and standard HTTP middleware for request-scoped context authentication.
 Philosophy:
 Stateless authentication should integrate seamlessly with GoStack's container (Citadel)
 and request lifecycle context cache. By writing a JWT manager and guard that satisfies the
-framework's contracts, developers get zero-overhead authentication without breaking 
+framework's contracts, developers get zero-overhead authentication without breaking
 downstream roles, permissions, or session checks.
 
 Choice:

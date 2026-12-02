@@ -13,31 +13,31 @@ import (
 
 // Manager coordinates roles, permissions, dynamic resolvers, and database queries.
 type Manager struct {
-	mu                  sync.RWMutex
-	db                  contract.Database
-	inMemRoles          map[string][]string // role -> permissions
-	inMemUserRoles      map[any][]string    // user ID -> roles
-	inMemUserPermissions map[any][]string   // user ID -> direct permissions (WordPress style)
-	bypassRoles         map[string]bool     // roles that bypass all checks (SuperAdmin style)
-	rules               map[string]func(userID any, context ...any) bool // contextual rules (WP map_meta_cap style)
-	useDB               bool
-	roleResolver        func(userID any) ([]string, error)
-	permissionResolver  func(userID any) ([]string, error)
-	UserRolesQuery      string
-	UserPermissionQuery string
+	mu                   sync.RWMutex
+	db                   contract.Database
+	inMemRoles           map[string][]string                              // role -> permissions
+	inMemUserRoles       map[any][]string                                 // user ID -> roles
+	inMemUserPermissions map[any][]string                                 // user ID -> direct permissions (WordPress style)
+	bypassRoles          map[string]bool                                  // roles that bypass all checks (SuperAdmin style)
+	rules                map[string]func(userID any, context ...any) bool // contextual rules (WP map_meta_cap style)
+	useDB                bool
+	roleResolver         func(userID any) ([]string, error)
+	permissionResolver   func(userID any) ([]string, error)
+	UserRolesQuery       string
+	UserPermissionQuery  string
 }
 
 // NewManager creates a new instance of the RBAC Manager.
 func NewManager(db contract.Database) *Manager {
 	m := &Manager{
-		db:                  db,
-		inMemRoles:          make(map[string][]string),
-		inMemUserRoles:      make(map[any][]string),
+		db:                   db,
+		inMemRoles:           make(map[string][]string),
+		inMemUserRoles:       make(map[any][]string),
 		inMemUserPermissions: make(map[any][]string),
-		bypassRoles:         make(map[string]bool),
-		rules:               make(map[string]func(userID any, context ...any) bool),
-		UserRolesQuery:      "SELECT r.name FROM roles r JOIN role_user ru ON r.id = ru.role_id WHERE ru.user_id = ?",
-		UserPermissionQuery: "SELECT p.name FROM permissions p JOIN permission_role pr ON p.id = pr.permission_id JOIN role_user ru ON pr.role_id = ru.role_id WHERE ru.user_id = ?",
+		bypassRoles:          make(map[string]bool),
+		rules:                make(map[string]func(userID any, context ...any) bool),
+		UserRolesQuery:       "SELECT r.name FROM roles r JOIN role_user ru ON r.id = ru.role_id WHERE ru.user_id = ?",
+		UserPermissionQuery:  "SELECT p.name FROM permissions p JOIN permission_role pr ON p.id = pr.permission_id JOIN role_user ru ON pr.role_id = ru.role_id WHERE ru.user_id = ?",
 	}
 
 	if db != nil {
@@ -363,7 +363,7 @@ func getUserFromContext(r *http.Request) (contract.Authenticatable, bool) {
 func unauthorized(ctx *httpFrame.Context) error {
 	accept := ctx.Request.Header.Get("Accept")
 	contentType := ctx.Request.Header.Get("Content-Type")
-	isAPI := strings.Contains(accept, "application/json") || 
+	isAPI := strings.Contains(accept, "application/json") ||
 		strings.Contains(contentType, "application/json")
 
 	if isAPI {
@@ -380,7 +380,7 @@ func unauthorized(ctx *httpFrame.Context) error {
 func forbidden(ctx *httpFrame.Context) error {
 	accept := ctx.Request.Header.Get("Accept")
 	contentType := ctx.Request.Header.Get("Content-Type")
-	isAPI := strings.Contains(accept, "application/json") || 
+	isAPI := strings.Contains(accept, "application/json") ||
 		strings.Contains(contentType, "application/json")
 
 	if isAPI {

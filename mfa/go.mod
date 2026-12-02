@@ -14,5 +14,3 @@ require (
 	go.uber.org/atomic v1.11.0 // indirect
 	golang.org/x/net v0.56.0 // indirect
 )
-
-replace github.com/charledeon77/gostack-framework => ../../GoStack
